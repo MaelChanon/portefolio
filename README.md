@@ -1,24 +1,42 @@
 # Portefolio
 
-Monorepo (workspaces Yarn) :
+Monorepo (workspaces pnpm) :
 
 | Dossier   | Rôle |
 |-----------|------|
 | `shared/` | Contrat commun : schémas du domaine (`effect/Schema`) et définition de l'API (`effect/http-api`). |
 | `back/`   | API HTTP Effect + Drizzle (PostgreSQL), sert aussi les médias sous `/public`. |
-| `front/`  | Next.js, appelle l'API via le client typé généré depuis `shared/`. |
+| `front/`  | SPA [Effect UI](https://ui.effect.website/) (`@effect/ui` + `@effect/ui-kit`) servie par Vite, appelle l'API via le client typé généré depuis `shared/`. |
 
 ## Démarrage
 
-Node 22.18 ou plus (le back est exécuté directement en TypeScript par Node).
+### Tout en Docker
 
 ```sh
-yarn install
-cp back/.env.example back/.env   # puis renseigner DATABASE_URL
-yarn workspace portefolio-back db:migrate   # base vide uniquement, voir plus bas
-yarn dev:back    # http://localhost:4000
-yarn dev:front   # http://localhost:3000 (API_URL=http://localhost:4000 par défaut)
-yarn typecheck
+cp .env.example .env   # déjà fait si .env existe
+docker compose up --build
+```
+
+- front : http://localhost:3000
+- API : http://localhost:4000 (doc interactive sur `/api/docs`)
+- PostgreSQL : `localhost:5432` (`postgres` / `postgres`, base `portefolio`)
+
+Le service `migrate` applique les migrations puis charge les données de test si la base est vide. Les données sont conservées dans le volume `db-data` : `docker compose down -v` repart d'une base vide.
+
+### En local
+
+Node 22.18 ou plus (le back est exécuté directement en TypeScript par Node) et pnpm (`corepack enable` installe la version épinglée dans `package.json`).
+
+```sh
+pnpm install
+cp back/.env.example back/.env
+cp front/.env.example front/.env
+docker compose up -d db                    # ou un PostgreSQL à vous, voir DATABASE_URL
+pnpm --filter portefolio-back db:migrate   # base vide uniquement, voir plus bas
+pnpm --filter portefolio-back db:seed      # vide les tables et charge les données de test
+pnpm dev:back    # http://localhost:4000
+pnpm dev:front   # http://localhost:3000 (VITE_API_URL=http://localhost:4000 par défaut)
+pnpm typecheck
 ```
 
 ## API
@@ -40,12 +58,29 @@ Le schéma Drizzle (`back/src/db/schema.ts`) reprend exactement les tables et co
 - `db:migrate` : applique les migrations
 - `db:push` : synchronise directement le schéma (pratique en local)
 - `db:studio` : Drizzle Studio
+- `db:seed` : vide les tables du portfolio et charge les données de test (`back/src/db/seed.ts`, médias pris dans `back/public`). Avec `--if-empty`, ne fait rien si la base contient déjà un propriétaire.
 
-## Docker (front)
+## Front (Effect UI)
+
+Chaque composant est un programme à l'architecture Elm : un Model décrit par un `Schema`, des messages, un `update` pur et une `view` construite avec `h` (pas de JSX).
+
+- `src/main.ts` : monte `Portfolio` dans `#app` avec `BrowserHost.mount` et fournit `FetchHttpClient`.
+- `src/api/GetOwnerProfile.ts` : `Query.Service` qui appelle `GET /api/owners/:id` via `HttpApiClient` (mise en cache par le runtime).
+- `src/components/` : `Portfolio` (racine, lit la query), `Presentation` (fonction de vue), `Projects` (apparition au scroll par un `Mount` IntersectionObserver), `Timeline` (`Accordion` de `@effect/ui-kit`).
+- `src/styles.css` : tout le style, en CSS simple.
+
+`@effect/ui` n'est pas publié sur npm : les paquets viennent des snapshots pkg.pr.new, épinglés sur un commit dans `front/package.json`.
+
+Le rendu se fait côté client : l'URL de l'API est fixée au build par `VITE_API_URL` (voir `front/.env.example`), et le back doit autoriser l'origine du front en CORS (c'est le cas, `HttpRouter.cors()`).
+
+## Images Docker
 
 ```sh
-docker build -f front/Dockerfile .
+docker build -f back/Dockerfile .
+docker build -f front/Dockerfile --build-arg VITE_API_URL=https://mon-api.example .
 ```
+
+L'image du front est un nginx qui sert `front/dist` ; l'URL de l'API y est figée au build.
 
 ### TODO
 
