@@ -1,9 +1,29 @@
 :root {
-  --text: rgba(255, 255, 255, 0.87);
-  --light-green: #00c896;
-  --dark-grey: #36383c59;
-  --primary: #3f51b5;
   --font: 'Rubik', system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  /* Dark theme tokens (the site opens in light, see index.html) */
+  --bg: #0b1024;
+  --bg-gradient-from: #553f3f2e;
+  --bg-gradient-to: #0b1024;
+  --grain: none;
+  --text: rgba(255, 255, 255, 0.87);
+  --ink: #ffffff;
+  --timeline-date: #ffffff;
+  --icon: #ffffff;
+  --caret: rgba(255, 255, 255, 0.75);
+  --accent: #dcc29a;
+  --highlight: #3f51b5;
+  --surface: #36383c59;
+  --surface-border: rgba(54, 56, 60, 0.91);
+  --shadow: rgba(0, 0, 0, 0.1);
+  --experience-bg: rgba(163, 126, 185, 0.1);
+  --experience-border: rgba(163, 126, 185, 0.16);
+  --connector: #bdbdbd;
+  --loader: #2b3e59;
+  --raised-from: #121010;
+  --raised-to: #242424;
+  --raised-shadow-dark: #121010;
+  --raised-shadow-light: #242424;
 
   color-scheme: dark;
   color: var(--text);
@@ -15,7 +35,35 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  background-color: #0b1024;
+  background-color: var(--bg);
+}
+
+/* Light theme: linen paper, brown ink, navy accents */
+:root[data-theme='light'] {
+  --bg: #f4eee4;
+  --bg-gradient-from: #f8f3eb;
+  --bg-gradient-to: #e8dcc8;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.16 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  --text: #2b2520;
+  --ink: #1f1a16;
+  --timeline-date: #6b5e50;
+  --icon: #2b2520;
+  --caret: rgba(43, 37, 32, 0.75);
+  --accent: #1f3a5f;
+  --highlight: #bccde4;
+  --surface: rgba(255, 253, 249, 0.9);
+  --surface-border: #dccfbb;
+  --shadow: rgba(60, 45, 30, 0.12);
+  --experience-bg: rgba(31, 58, 95, 0.06);
+  --experience-border: rgba(31, 58, 95, 0.18);
+  --connector: #cdbfa9;
+  --loader: #c9b79c;
+  --raised-from: #faf5ed;
+  --raised-to: #e9dfcf;
+  --raised-shadow-dark: #d3c6b1;
+  --raised-shadow-light: #ffffff;
+
+  color-scheme: light;
 }
 
 *,
@@ -32,7 +80,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(#553f3f2e, #0b1024) fixed;
+  background:
+    var(--grain),
+    linear-gradient(var(--bg-gradient-from), var(--bg-gradient-to)) fixed;
 }
 
 #app {
@@ -71,7 +121,7 @@ img {
   padding: 8px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #2b3e59;
+  background: var(--loader);
   --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
   -webkit-mask: var(--_m);
   mask: var(--_m);
@@ -92,7 +142,7 @@ img {
   width: 30px;
   height: 30px;
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--icon);
   stroke-width: 1.5px;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -102,7 +152,7 @@ img {
 .icon-linkedin {
   width: 20px;
   height: 20px;
-  fill: #ffffff;
+  fill: var(--icon);
   transition: fill 0.2s;
 }
 
@@ -110,8 +160,58 @@ img {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  fill: #ffffff;
+  fill: var(--icon);
   transition: transform 0.2s;
+}
+
+/* Theme toggle: shows the sun in dark mode and the moon in light mode */
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(145deg, var(--raised-from), var(--raised-to));
+  box-shadow:
+    2px 2px 4px var(--raised-shadow-dark),
+    -2px -2px 4px var(--raised-shadow-light);
+}
+
+.theme-toggle:active {
+  box-shadow:
+    inset 2px 2px 4px var(--raised-shadow-dark),
+    -2px -2px 4px var(--raised-shadow-light);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-moon,
+:root[data-theme='light'] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme='light'] .theme-toggle .icon-moon {
+  display: block;
 }
 
 /* Presentation */
@@ -153,7 +253,7 @@ img {
   z-index: -1;
   width: calc(100% + 4px);
   height: 60%;
-  background-color: var(--primary);
+  background-color: var(--highlight);
   transform: rotate(-2deg);
 }
 
@@ -178,12 +278,16 @@ img {
   align-items: center;
   justify-content: center;
   border-radius: 15%;
-  background: linear-gradient(145deg, #121010, #242424);
-  box-shadow: 2px 2px 4px #121010, -2px -2px 4px #242424;
+  background: linear-gradient(145deg, var(--raised-from), var(--raised-to));
+  box-shadow:
+    2px 2px 4px var(--raised-shadow-dark),
+    -2px -2px 4px var(--raised-shadow-light);
 }
 
 .social-link:active {
-  box-shadow: inset 2px 2px 4px #121010, -2px -2px 4px #242424;
+  box-shadow:
+    inset 2px 2px 4px var(--raised-shadow-dark),
+    -2px -2px 4px var(--raised-shadow-light);
 }
 
 .social-link--github:hover .icon-github {
@@ -206,7 +310,7 @@ img {
 
 @keyframes blink {
   0% {
-    border-right-color: rgba(255, 255, 255, 0.75);
+    border-right-color: var(--caret);
   }
   100% {
     border-right-color: transparent;
@@ -262,10 +366,10 @@ img {
   width: 100%;
   max-width: 90vw;
   border-radius: 5px;
-  background-color: var(--dark-grey);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface);
+  box-shadow: 0 4px 30px var(--shadow);
   backdrop-filter: blur(19.4px);
-  border: 1px solid rgba(54, 56, 60, 0.91);
+  border: 1px solid var(--surface-border);
   opacity: 0;
   transition: transform 1s, opacity 1s;
 }
@@ -295,7 +399,7 @@ img {
 }
 
 .project-title {
-  color: var(--light-green);
+  color: var(--accent);
   text-align: center;
   font-size: 1.5rem;
   font-weight: 700;
@@ -326,7 +430,7 @@ img {
 }
 
 .project-link:hover .icon-github {
-  stroke: var(--light-green);
+  stroke: var(--accent);
 }
 
 .project-video {
@@ -424,7 +528,7 @@ img {
   grid-column: 1;
   grid-row: 1;
   text-align: right;
-  color: #ffffff;
+  color: var(--timeline-date);
 }
 
 .timeline-separator {
@@ -463,7 +567,7 @@ img {
 .timeline-connector {
   flex-grow: 1;
   width: 2px;
-  background-color: #bdbdbd;
+  background-color: var(--connector);
 }
 
 .timeline-item:last-child .timeline-connector {
@@ -472,10 +576,10 @@ img {
 
 .experience-header {
   border-radius: 16px;
-  background-color: rgba(163, 126, 185, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  background-color: var(--experience-bg);
+  box-shadow: 0 4px 30px var(--shadow);
   backdrop-filter: blur(10.9px);
-  border: 1px solid rgba(163, 126, 185, 0.16);
+  border: 1px solid var(--experience-border);
 }
 
 .experience-trigger {
@@ -486,7 +590,7 @@ img {
   gap: 1rem;
   padding: 12px 16px;
   background: none;
-  color: #ffffff;
+  color: var(--ink);
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -495,13 +599,13 @@ img {
 }
 
 .experience-trigger:focus-visible {
-  outline: 2px solid var(--light-green);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 16px;
 }
 
 .timeline-item--current .experience-title {
-  color: var(--light-green);
+  color: var(--accent);
 }
 
 .experience-trigger[data-panel-open] .icon-chevron {
