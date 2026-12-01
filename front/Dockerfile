@@ -1,38 +1,28 @@
-FROM node:21.7.3-alpine AS builder
+# Build from the repository root: docker build -f front/Dockerfile --build-arg VITE_API_URL=https://api.example.com .
+FROM node:22-alpine AS builder
 
 WORKDIR /main
 
-RUN apk add --no-cache libc6-compat
+# pnpm comes from corepack, at the version pinned in the root package.json.
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
 
-COPY package.json yarn.lock ./
-RUN yarn install --frozen-lockfile
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY shared/package.json shared/
+COPY back/package.json back/
+COPY front/package.json front/
+RUN pnpm install --frozen-lockfile --filter portefolio-front...
 
-COPY . .
+COPY shared shared
+COPY front front
 
-RUN yarn build
-RUN yarn next telemetry disable
-RUN yarn install --production --ignore-scripts --prefer-offline --frozen-lockfile
+# Vite inlines the API URL into the bundle at build time.
+ARG VITE_API_URL=http://localhost:4000
+ENV VITE_API_URL=$VITE_API_URL
+RUN pnpm --filter portefolio-front build
 
-FROM node:21.7.3-alpine AS runner
+# The front is a static bundle: any static server will do.
+FROM nginx:1.27-alpine AS runner
 
-RUN apk add --no-cache tini
-
-WORKDIR /main
-
-ENV NODE_ENV=production
-
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-COPY --from=builder /main/node_modules ./node_modules
-COPY --from=builder /main/public ./public
-COPY --from=builder --chown=nextjs:nodejs /main/.next ./.next
-COPY --from=builder /main/package.json ./
-COPY --from=builder /main/next.config.js ./
-COPY --from=builder /main/entry-point.sh ./
-
-USER nextjs
-EXPOSE 3000
-
-ENTRYPOINT ["/bin/sh", "/main/entry-point.sh"]
+COPY --from=builder /main/front/dist /usr/share/nginx/html
+EXPOSE 80
