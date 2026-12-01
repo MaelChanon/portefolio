@@ -6,8 +6,36 @@ import { GetOwnerProfile } from '../api/GetOwnerProfile.ts';
 import { Presentation } from './Presentation.ts';
 import { Projects } from './Projects.ts';
 import { Timeline } from './Timeline.ts';
+import { css } from '../../styled-system/css';
 
 const OWNER_ID = 1;
+
+const page = css({ width: '100%', maxWidth: '1080px' });
+
+const pageStatus = css({
+  minHeight: '100vh',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: '1.1rem',
+  padding: '1rem',
+  textAlign: 'center',
+});
+
+// A ring with a fading tail, cut out of a disc with a mask.
+const loader = css({
+  '--mask': 'conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box',
+  width: '50px',
+  padding: '8px',
+  aspectRatio: '1',
+  borderRadius: '50%',
+  backgroundColor: 'loader',
+  WebkitMask: 'var(--mask)',
+  mask: 'var(--mask)',
+  WebkitMaskComposite: 'source-out',
+  maskComposite: 'subtract',
+  animation: 'spin',
+});
 
 const PortfolioNoDeps = Html.component({
   name: 'Portfolio',
@@ -28,11 +56,11 @@ const PortfolioNoDeps = Html.component({
     AsyncResult.matchWithError(h.queries.owner, {
       onInitial: () =>
         h.div
-          .class('page-status')
-          .children(h.div.class('loader').attrs({ role: 'status', 'aria-label': 'Chargement' })),
+          .class(pageStatus)
+          .children(h.div.class(loader).attrs({ role: 'status', 'aria-label': 'Chargement' })),
       onError: (error) =>
         h.p
-          .class('page-status')
+          .class(pageStatus)
           .attr('role', 'alert')
           .children(
             error._tag === 'OwnerNotFound'
@@ -40,10 +68,10 @@ const PortfolioNoDeps = Html.component({
               : `Impossible de charger le profil : ${error.reason}`
           ),
       onDefect: () =>
-        h.p.class('page-status').attr('role', 'alert').children('Une erreur inattendue est survenue.'),
+        h.p.class(pageStatus).attr('role', 'alert').children('Une erreur inattendue est survenue.'),
       onSuccess: ({ value: owner }) =>
         h.main
-          .class('page')
+          .class(page)
           .children(
             Presentation(h, owner),
             Projects(h, { props: { projects: owner.projects } }),

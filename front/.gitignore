@@ -50,3 +50,6 @@ package-lock.json
 
 # Sentry
 .sentryclirc
+
+# Panda CSS codegen (written by the Vite plugin and `panda codegen`)
+styled-system

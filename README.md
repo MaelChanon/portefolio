@@ -67,7 +67,8 @@ Chaque composant est un programme à l'architecture Elm : un Model décrit par u
 - `src/main.ts` : monte `Portfolio` dans `#app` avec `BrowserHost.mount` et fournit `FetchHttpClient`.
 - `src/api/GetOwnerProfile.ts` : `Query.Service` qui appelle `GET /api/owners/:id` via `HttpApiClient` (mise en cache par le runtime).
 - `src/components/` : `Portfolio` (racine, lit la query), `Presentation` (fonction de vue), `Projects` (apparition au scroll par un `Mount` IntersectionObserver), `Timeline` (`Accordion` de `@effect/ui-kit`).
-- `src/styles.css` : tout le style, en CSS simple.
+- Style : [Panda CSS](https://panda-css.com) v2, via `@pandacss/vite`. Chaque composant déclare ses classes avec `css()` / `cva()` à côté de sa vue. `panda.config.ts` porte les tokens (couleurs clair/sombre en `semanticTokens`, condition `_dark` sur `[data-theme="dark"]`), les keyframes et le style global. `src/styles.css` ne fait que déclarer les layers. Le dossier `styled-system/` est généré (ignoré par git) : `pnpm typecheck` lance `panda codegen` avant `tsc`.
+- `src/theme.ts` : bouton clair/sombre. Le site est clair par défaut ; le choix du visiteur est gardé dans `localStorage` et appliqué avant le premier rendu par un script inline dans `index.html`.
 
 `@effect/ui` n'est pas publié sur npm : les paquets viennent des snapshots pkg.pr.new, épinglés sur un commit dans `front/package.json`.
 

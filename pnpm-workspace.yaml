@@ -4,3 +4,5 @@ packages:
   - front
 allowBuilds:
   esbuild: true
+  # Prebuilt binaries ship as optional dependencies; Panda's watcher doesn't need the source build.
+  '@parcel/watcher': false

@@ -1,8 +1,31 @@
 import type { Html } from '@effect/ui/html';
+import { css } from '../../styled-system/css';
+
+// Icons draw in currentColor, so the link or button around them sets their color.
+
+const githubIcon = css({
+  width: '30px',
+  height: '30px',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '1.5px',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+});
+
+const linkedinIcon = css({ width: '20px', height: '20px', fill: 'currentColor' });
+
+const chevronIcon = css({
+  width: '24px',
+  height: '24px',
+  flexShrink: '0',
+  fill: 'currentColor',
+  transition: 'transform 0.2s',
+});
 
 export const GithubIcon = <M>(h: Html.H<M>) =>
   h.svg
-    .class('icon', 'icon-github')
+    .class(githubIcon)
     .attrs({ viewBox: '0 0 19.05 20.31', 'aria-hidden': 'true' })
     .children(
       h.path.attr(
@@ -13,7 +36,7 @@ export const GithubIcon = <M>(h: Html.H<M>) =>
 
 export const LinkedInIcon = <M>(h: Html.H<M>) =>
   h.svg
-    .class('icon', 'icon-linkedin')
+    .class(linkedinIcon)
     .attrs({ viewBox: '0 0 310 310', 'aria-hidden': 'true' })
     .children(
       h.path.attr(
@@ -32,6 +55,6 @@ export const LinkedInIcon = <M>(h: Html.H<M>) =>
 
 export const ChevronIcon = <M>(h: Html.H<M>) =>
   h.svg
-    .class('icon', 'icon-chevron')
+    .class(chevronIcon)
     .attrs({ viewBox: '0 0 24 24', 'aria-hidden': 'true' })
     .children(h.path.attr('d', 'M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'));

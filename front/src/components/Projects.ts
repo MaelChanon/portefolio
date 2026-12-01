@@ -2,6 +2,7 @@ import { Component, Mount, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { type Logo, Project } from '@portefolio/shared';
 import { Effect, Schema } from 'effect';
+import { css, cva } from '../../styled-system/css';
 import { GithubIcon } from './icons.ts';
 
 /** Ends once the element has scrolled into view. */
@@ -46,15 +47,141 @@ const ProjectsDef = Html.component({
 
 const externalLink = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
+const projects = css({
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '3rem',
+  marginBottom: '5rem',
+});
+
+// Cards alternate sides, and slide in from their side once scrolled into view.
+const projectCard = cva({
+  base: {
+    display: 'flex',
+    width: '100%',
+    maxWidth: '90vw',
+    borderRadius: '5px',
+    backgroundColor: 'surface',
+    boxShadow: 'floating',
+    backdropFilter: 'blur(19.4px)',
+    borderWidth: '1px',
+    borderColor: 'surface.border',
+    transition: 'transform 1s, opacity 1s',
+  },
+  variants: {
+    side: {
+      left: { flexDirection: { base: 'row', lgDown: 'column' } },
+      right: { flexDirection: { base: 'row-reverse', lgDown: 'column' } },
+    },
+    state: {
+      hiddenLeft: { opacity: '0', transform: 'translateX(-50px)' },
+      hiddenRight: { opacity: '0', transform: 'translateX(50px)' },
+      revealed: { opacity: '1', transform: 'translateX(0)' },
+    },
+  },
+});
+
+const projectInfo = css({
+  width: { base: '30%', lgDown: '100%' },
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+  border: '10px solid transparent',
+  fontSize: { base: '1.2rem', xlDown: '1rem' },
+});
+
+const projectTitle = css({
+  color: 'accent',
+  textAlign: 'center',
+  fontSize: { base: '1.5rem', xlDown: '1.2rem' },
+  fontWeight: '700',
+  marginBottom: { base: '1rem', xlDown: '0.5rem' },
+});
+
+const projectDescription = css({ fontSize: '1.1rem' });
+
+const projectTechnologies = css({ display: 'flex', flexWrap: 'wrap' });
+
+// The GitHub link sits on the outer edge of the card.
+const projectLinksLeft = css({
+  display: 'flex',
+  width: '100%',
+  flexDirection: { base: 'row', mdDown: 'row-reverse' },
+});
+const projectLinksRight = css({ display: 'flex', width: '100%', flexDirection: 'row-reverse' });
+
+const projectLink = css({
+  width: 'fit-content',
+  lineHeight: '0',
+  color: 'fg.strong',
+  transition: 'color 0.2s',
+  _hover: { color: 'accent' },
+});
+
+const projectVideo = css({
+  width: { base: '70%', lgDown: '100%' },
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+});
+
+const video = css({
+  width: '100%',
+  height: 'auto',
+  borderRadius: '5px',
+  '&::-webkit-media-controls': { display: 'none !important' },
+});
+
+// A technology logo inside a hexagon that lights up in the technology's color on hover.
+const technology = css({
+  position: 'relative',
+  width: { base: '80px', xlDown: '55px' },
+  height: { base: '80px', xlDown: '55px' },
+  aspectRatio: '1.1547',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+});
+
+const technologyLogo = css({ width: '55%', height: '55%', objectFit: 'cover', zIndex: '1' });
+
+const technologyHex = css({
+  position: 'absolute',
+  display: 'inline-block',
+  overflow: 'hidden',
+  width: '100%',
+  height: '100%',
+  borderRadius: '15px',
+  opacity: '0',
+  transform: 'rotate(-30deg) skewX(30deg)',
+  transition: 'opacity 0.5s ease',
+  _groupHover: { opacity: '0.2' },
+});
+
+const hexSegment = css.raw({
+  display: 'block',
+  overflow: 'hidden',
+  width: 'inherit',
+  height: 'inherit',
+  borderRadius: 'inherit',
+  transform: 'skewX(-30deg) rotate(60deg) skewX(30deg)',
+});
+
+const technologyHexInner = css(hexSegment, {
+  _before: { ...hexSegment, content: '""', background: 'var(--technology-color)' },
+});
+
 const TechnologyIcon = ProjectsDef.fragment((h, logo: Logo) =>
   h.a
     .key(String(logo.id))
-    .class('technology')
+    .class(technology, 'group')
     .attrs({ ...externalLink, href: logo.link, title: logo.alt })
     .style({ '--technology-color': logo.color })
     .children(
-      h.span.class('technology-hex').children(h.span.class('technology-hex-inner')),
-      h.img.attrs({ src: logo.photo, alt: logo.alt, width: '75', height: '75', loading: 'lazy' })
+      h.span.class(technologyHex).children(h.span.class(technologyHexInner)),
+      h.img.class(technologyLogo).attrs({ src: logo.photo, alt: logo.alt, width: '75', height: '75', loading: 'lazy' })
     )
 );
 
@@ -62,7 +189,12 @@ const ProjectCard = ProjectsDef.fragment(
   (h, project: Project, fromLeft: boolean, revealed: boolean) =>
     h.article
       .key(String(project.id))
-      .class('project', fromLeft ? 'project--left' : 'project--right', revealed && 'project--revealed')
+      .class(
+        projectCard({
+          side: fromLeft ? 'left' : 'right',
+          state: revealed ? 'revealed' : fromLeft ? 'hiddenLeft' : 'hiddenRight',
+        })
+      )
       .onMount(
         RevealOnScroll().pipe(
           Mount.map(() => ProjectsMessage.CompletedRevealOnScroll({ id: project.id }))
@@ -70,21 +202,21 @@ const ProjectCard = ProjectsDef.fragment(
       )
       .children(
         h.div
-          .class('project-info')
+          .class(projectInfo)
           .children(
             h.div.children(
-              h.h3.class('project-title').children(project.name),
-              h.p.class('project-description').children(project.description),
+              h.h3.class(projectTitle).children(project.name),
+              h.p.class(projectDescription).children(project.description),
               project.logos.length > 0 &&
                 h.div
-                  .class('project-technologies')
+                  .class(projectTechnologies)
                   .children(project.logos.map((logo) => TechnologyIcon(h, logo)))
             ),
             h.div
-              .class('project-links')
+              .class(fromLeft ? projectLinksLeft : projectLinksRight)
               .children(
                 h.a
-                  .class('project-link')
+                  .class(projectLink)
                   .attrs({
                     ...externalLink,
                     href: project.githubLink,
@@ -94,9 +226,10 @@ const ProjectCard = ProjectsDef.fragment(
               )
           ),
         h.div
-          .class('project-video')
+          .class(projectVideo)
           .children(
             h.video
+              .class(video)
               .attrs({ autoplay: '', loop: '', muted: '', playsinline: '', preload: 'metadata' })
               .onMount(PlayMuted())
               .children(
@@ -116,7 +249,7 @@ export const Projects = ProjectsDef.make({
   },
   view: (h, model) =>
     h.section
-      .class('projects')
+      .class(projects)
       .attr('aria-label', 'Projets')
       .children(
         h.props.projects.map((project, index) =>
