@@ -37,7 +37,7 @@ export default defineConfig({
       },
       tokens: {
         fonts: {
-          body: { value: "'Rubik', system-ui, Avenir, Helvetica, Arial, sans-serif" },
+          body: { value: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
         },
         colors: {
           github: { value: '#b663e9' },
