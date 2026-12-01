@@ -70,7 +70,6 @@ export default defineConfig({
           },
           shade: { value: { base: 'rgba(60, 45, 30, 0.12)', _dark: 'rgba(0, 0, 0, 0.1)' } },
           line: { value: { base: '#cdbfa9', _dark: '#bdbdbd' } },
-          loader: { value: { base: '#c9b79c', _dark: '#2b3e59' } },
           // Soft embossed buttons: a gradient face lit from the top left.
           raised: {
             start: { value: { base: '#faf5ed', _dark: '#121010' } },

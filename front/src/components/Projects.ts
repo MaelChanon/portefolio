@@ -1,8 +1,8 @@
 import { Component, Mount, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { type Logo, Project } from '@portefolio/shared';
 import { Effect, Schema } from 'effect';
 import { css, cva } from '../../styled-system/css';
+import { Project, type Technology } from '../data/Portfolio.ts';
 import { GithubIcon } from './icons.ts';
 
 /** Ends once the element has scrolled into view. */
@@ -34,13 +34,13 @@ const PlayMuted = Mount.make('PlayMuted', {}, (node: HTMLVideoElement) =>
 );
 
 export const ProjectsMessage = UiSchema.TaggedEnum({
-  CompletedRevealOnScroll: { id: Schema.Int },
+  CompletedRevealOnScroll: { index: Schema.Int },
 });
 
 const ProjectsDef = Html.component({
   name: 'Projects',
   props: Schema.Struct({ projects: Schema.Array(Project) }),
-  // The projects that have scrolled into view, so their slide-in has played.
+  // The indexes of the projects that have scrolled into view, so their slide-in has played.
   model: Schema.Struct({ revealed: Schema.Array(Schema.Int) }),
   message: ProjectsMessage,
 });
@@ -173,22 +173,23 @@ const technologyHexInner = css(hexSegment, {
   _before: { ...hexSegment, content: '""', background: 'var(--technology-color)' },
 });
 
-const TechnologyIcon = ProjectsDef.fragment((h, logo: Logo) =>
+const TechnologyIcon = ProjectsDef.fragment((h, tech: Technology) =>
   h.a
-    .key(String(logo.id))
+    .key(tech.name)
     .class(technology, 'group')
-    .attrs({ ...externalLink, href: logo.link, title: logo.alt })
-    .style({ '--technology-color': logo.color })
+    .attrs({ ...externalLink, href: tech.link, title: tech.name })
+    .style({ '--technology-color': tech.color })
     .children(
       h.span.class(technologyHex).children(h.span.class(technologyHexInner)),
-      h.img.class(technologyLogo).attrs({ src: logo.photo, alt: logo.alt, width: '75', height: '75', loading: 'lazy' })
+      h.img.class(technologyLogo).attrs({ src: tech.logo, alt: tech.name, width: '75', height: '75', loading: 'lazy' })
     )
 );
 
 const ProjectCard = ProjectsDef.fragment(
-  (h, project: Project, fromLeft: boolean, revealed: boolean) =>
-    h.article
-      .key(String(project.id))
+  (h, project: Project, index: number, revealed: boolean) => {
+    const fromLeft = index % 2 === 0;
+    return h.article
+      .key(String(index))
       .class(
         projectCard({
           side: fromLeft ? 'left' : 'right',
@@ -197,7 +198,7 @@ const ProjectCard = ProjectsDef.fragment(
       )
       .onMount(
         RevealOnScroll().pipe(
-          Mount.map(() => ProjectsMessage.CompletedRevealOnScroll({ id: project.id }))
+          Mount.map(() => ProjectsMessage.CompletedRevealOnScroll({ index }))
         )
       )
       .children(
@@ -207,10 +208,10 @@ const ProjectCard = ProjectsDef.fragment(
             h.div.children(
               h.h3.class(projectTitle).children(project.name),
               h.p.class(projectDescription).children(project.description),
-              project.logos.length > 0 &&
+              project.technologies.length > 0 &&
                 h.div
                   .class(projectTechnologies)
-                  .children(project.logos.map((logo) => TechnologyIcon(h, logo)))
+                  .children(project.technologies.map((tech) => TechnologyIcon(h, tech)))
             ),
             h.div
               .class(fromLeft ? projectLinksLeft : projectLinksRight)
@@ -219,7 +220,7 @@ const ProjectCard = ProjectsDef.fragment(
                   .class(projectLink)
                   .attrs({
                     ...externalLink,
-                    href: project.githubLink,
+                    href: project.github,
                     'aria-label': `Code source de ${project.name} sur GitHub`,
                   })
                   .children(GithubIcon(h))
@@ -233,27 +234,26 @@ const ProjectCard = ProjectsDef.fragment(
               .attrs({ autoplay: '', loop: '', muted: '', playsinline: '', preload: 'metadata' })
               .onMount(PlayMuted())
               .children(
-                h.source.attrs({ src: project.videoLink, type: 'video/mp4' }),
+                h.source.attrs({ src: project.video, type: 'video/mp4' }),
                 'Votre navigateur ne lit pas les vidéos.'
               )
           )
-      )
+      );
+  }
 );
 
 /** The projects, sliding in alternately from the left and the right. */
 export const Projects = ProjectsDef.make({
   init: () => ({ revealed: [] }),
   update: {
-    CompletedRevealOnScroll: ($, { id }) =>
-      $.evolve({ revealed: (revealed) => (revealed.includes(id) ? revealed : [...revealed, id]) }),
+    CompletedRevealOnScroll: ($, { index }) =>
+      $.evolve({ revealed: (revealed) => (revealed.includes(index) ? revealed : [...revealed, index]) }),
   },
   view: (h, model) =>
     h.section
       .class(projects)
       .attr('aria-label', 'Projets')
       .children(
-        h.props.projects.map((project, index) =>
-          ProjectCard(h, project, index % 2 === 0, model.revealed.includes(project.id))
-        )
+        h.props.projects.map((project, index) => ProjectCard(h, project, index, model.revealed.includes(index)))
       ),
 });

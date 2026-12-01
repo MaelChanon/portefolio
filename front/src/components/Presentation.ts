@@ -1,5 +1,5 @@
 import type { Html } from '@effect/ui/html';
-import type { Owner } from '@portefolio/shared';
+import type { Owner } from '../data/Portfolio.ts';
 import { css } from '../../styled-system/css';
 import { raised } from '../styles/raised.ts';
 import { GithubIcon, LinkedInIcon } from './icons.ts';
@@ -82,7 +82,7 @@ const profile = css({
 
 /** The hero: greeting, contact links and profile photo. */
 export const Presentation = <M>(h: Html.H<M>, owner: Owner) => {
-  const fullName = `${owner.firstname} ${owner.lastName}`;
+  const fullName = `${owner.firstName} ${owner.lastName}`;
   return h.header.class(presentation).children(
     h.div.children(
       h.div
@@ -95,14 +95,14 @@ export const Presentation = <M>(h: Html.H<M>, owner: Owner) => {
       h.div
         .class(contact)
         .children(
-          owner.linkedinLink !== '' &&
+          owner.linkedin !== undefined &&
             h.a
               .class(linkedinLink)
-              .attrs({ ...externalLink, href: owner.linkedinLink, 'aria-label': 'LinkedIn' })
+              .attrs({ ...externalLink, href: owner.linkedin, 'aria-label': 'LinkedIn' })
               .children(LinkedInIcon(h)),
           h.a
             .class(githubLink)
-            .attrs({ ...externalLink, href: owner.githubLink, 'aria-label': 'GitHub' })
+            .attrs({ ...externalLink, href: owner.github, 'aria-label': 'GitHub' })
             .children(GithubIcon(h))
         )
     ),

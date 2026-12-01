@@ -1,9 +1,9 @@
 import { UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
 import { Accordion, AccordionItem } from '@effect/ui-kit';
-import { Experience } from '@portefolio/shared';
 import { Schema } from 'effect';
 import { css, cva } from '../../styled-system/css';
+import { Experience } from '../data/Portfolio.ts';
 import { ChevronIcon } from './icons.ts';
 
 const timeline = css({
@@ -118,7 +118,7 @@ export const Timeline = Html.component({
   model: Schema.Struct({ open: Schema.Array(Schema.String) }),
   message: TimelineMessage,
 }).make({
-  init: ($) => ({ open: $.props.experiences.slice(0, 1).map((experience) => String(experience.id)) }),
+  init: ($) => ({ open: $.props.experiences.length > 0 ? ['0'] : [] }),
   update: {
     ToggledExperiences: ($, { open }) => $.evolve({ open }),
   },
@@ -134,14 +134,14 @@ export const Timeline = Html.component({
             const contentSide = index % 2 === 0 ? 'end' : 'start';
             const isLast = index === h.props.experiences.length - 1;
             return AccordionItem(h, {
-              key: String(experience.id),
-              props: { value: String(experience.id), index },
+              key: String(index),
+              props: { value: String(index), index },
               view: (item) =>
                 item.root(h.div.class(timelineItem)).children(
                   h.div
                     .class(timelineDates({ side }))
                     .children(
-                      `${experience.startDate.getFullYear()} - ${experience.endDate.getFullYear()}`
+                      `${experience.start.getFullYear()} - ${experience.end.getFullYear()}`
                     ),
                   h.div
                     .class(timelineSeparator)

@@ -1,0 +1,77 @@
+{
+  "owner": {
+    "firstName": "Maël",
+    "lastName": "Chanon",
+    "role": "ingénieur logiciel",
+    "photo": "/media/profile.jpeg",
+    "linkedin": "https://www.linkedin.com/in/chanon-mael/",
+    "github": "https://github.com/MaelChanon"
+  },
+  "technologies": {
+    "html": {
+      "name": "HTML",
+      "logo": "/media/HTML.png",
+      "color": "#db7b37",
+      "link": "https://developer.mozilla.org/fr/docs/Web/HTML"
+    },
+    "js": {
+      "name": "JS",
+      "logo": "/media/JS.png",
+      "color": "#e0e031",
+      "link": "https://developer.mozilla.org/fr/docs/Web/JavaScript"
+    },
+    "python": {
+      "name": "Python",
+      "logo": "/media/python.png",
+      "color": "#45db37",
+      "link": "https://www.python.org"
+    },
+    "php": {
+      "name": "PHP",
+      "logo": "/media/PHP.png",
+      "color": "#af37db",
+      "link": "https://www.php.net"
+    }
+  },
+  "projects": [
+    {
+      "name": "Particles JS Clone",
+      "description": "Je me suis amusé à essayer de reproduire l'effet de particules JS. Ce n'était pas un long projet mais je me suis amusé.",
+      "github": "https://github.com/MaelChanon/particle-js-clone",
+      "video": "/media/particles-js-clone.mp4",
+      "technologies": ["html", "js"]
+    },
+    {
+      "name": "Semi de Paris",
+      "description": "Après avoir participé au semi-marathon de Paris, j'ai remarqué que l'API des résultats était publique. J'ai donc créé un script pour récupérer les données et les analyser.",
+      "github": "https://github.com/MaelChanon/semi-de-paris-2024-analyse-python",
+      "video": "/media/semi-de-paris.mp4",
+      "technologies": ["python"]
+    },
+    {
+      "name": "Birdmap",
+      "description": "Pour l'école, nous devions concevoir un outil web utilisant une carte Leaflet. Nous avons créé une application pour suivre des études zoologiques grâce à l'API de Movebank.",
+      "github": "https://github.com/printAlexis/Birdmap",
+      "video": "/media/birdmap.mp4",
+      "technologies": ["php"]
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Coddity",
+      "title": "Coddity, apprenti développeur fullstack",
+      "logo": "/media/coddity.png",
+      "start": "2024-09-01",
+      "end": "2027-08-31",
+      "description": "Alternance dans le cadre de mon cycle ingénieur apprenti à l'UTC. Infogérance d'un site intranet de gestion administrative de formations, avec Next et GraphQL."
+    },
+    {
+      "company": "Capgemini",
+      "title": "Capgemini, apprenti ingénieur logiciel",
+      "logo": "/media/capgemini.png",
+      "start": "2022-09-01",
+      "end": "2024-08-31",
+      "description": "Alternance dans le cadre de mon bachelor en informatique. Infogérance d'un ensemble de sites publics avec Nuxt et Api.JS."
+    }
+  ]
+}

@@ -1,6 +1,4 @@
 packages:
-  - shared
-  - back
   - front
 allowBuilds:
   esbuild: true

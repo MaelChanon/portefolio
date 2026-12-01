@@ -2,8 +2,8 @@
   "name": "portefolio",
   "private": true,
   "scripts": {
-    "dev:back": "pnpm --filter portefolio-back dev",
-    "dev:front": "pnpm --filter portefolio-front dev",
+    "dev": "pnpm --filter portefolio-front dev",
+    "build": "pnpm --filter portefolio-front build",
     "typecheck": "pnpm -r typecheck"
   },
   "engines": {
