@@ -1,17 +1,13 @@
 {
   "name": "portefolio",
   "private": true,
-  "workspaces": [
-    "shared",
-    "back",
-    "front"
-  ],
   "scripts": {
-    "dev:back": "yarn workspace portefolio-back dev",
-    "dev:front": "yarn workspace portefolio-front dev",
-    "typecheck": "yarn workspace @portefolio/shared typecheck && yarn workspace portefolio-back typecheck && yarn workspace portefolio-front typecheck"
+    "dev:back": "pnpm --filter portefolio-back dev",
+    "dev:front": "pnpm --filter portefolio-front dev",
+    "typecheck": "pnpm -r typecheck"
   },
   "engines": {
     "node": ">=22.18.0"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
