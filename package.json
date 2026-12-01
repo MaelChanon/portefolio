@@ -1,0 +1,17 @@
+{
+  "name": "portefolio",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "back",
+    "front"
+  ],
+  "scripts": {
+    "dev:back": "yarn workspace portefolio-back dev",
+    "dev:front": "yarn workspace portefolio-front dev",
+    "typecheck": "yarn workspace @portefolio/shared typecheck && yarn workspace portefolio-back typecheck && yarn workspace portefolio-front typecheck"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
