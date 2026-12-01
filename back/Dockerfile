@@ -1,5 +1,9 @@
 # Build from the repository root: docker build -f back/Dockerfile .
-FROM node:22-alpine
+# Node runs the TypeScript sources directly (type stripping, Node >= 22.18), so
+# there is no compile step: the stages only separate the dependencies.
+
+# Manifests and pnpm, shared by the install stages.
+FROM node:22-alpine AS base
 
 WORKDIR /main
 
@@ -11,14 +15,31 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY shared/package.json shared/
 COPY back/package.json back/
 COPY front/package.json front/
-# Only the back and what it depends on.
+FROM base AS tools
+
 RUN pnpm install --frozen-lockfile --filter portefolio-back...
 
 COPY shared shared
 COPY back back
 
 WORKDIR /main/back
+
+FROM base AS prod-deps
+
+RUN pnpm install --frozen-lockfile --prod --filter portefolio-back...
+
+# The API: production dependencies and sources, without pnpm or dev tools.
+FROM node:22-alpine AS runner
+
+ENV NODE_ENV=production
+WORKDIR /main
+
+COPY --from=prod-deps /main /main
+COPY shared shared
+COPY back back
+
+WORKDIR /main/back
+USER node
 EXPOSE 4000
 
-# Node runs the TypeScript sources directly (type stripping, Node >= 22.18).
 CMD ["node", "src/main.ts"]
