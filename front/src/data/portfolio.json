@@ -34,9 +34,27 @@
       "logo": "/media/PHP.png",
       "color": "#af37db",
       "link": "https://www.php.net"
+    },
+    "go": {
+      "name": "Go",
+      "logo": "/media/go.svg",
+      "color": "#00add8",
+      "link": "https://go.dev",
+      "logoScale": 1.4
     }
   },
   "projects": [
+    {
+      "name": "Black Friday Simulator",
+      "description": {
+        "fr": "Projet en équipe à l'UTC : un simulateur multi-agents de Black Friday en Go. Des clients aux comportements différents (coopératifs, compétitifs, égoïstes, rancuniers) et des agents de sécurité se disputent les produits d'un magasin, pour trouver l'agencement qui fait le plus de ventes.",
+        "en": "A team project at UTC: a multi-agent Black Friday simulator written in Go. Customers with different behaviours (cooperative, competitive, selfish, vengeful) and security guards compete for a store's products, to find the layout that sells the most."
+      },
+      "github": "https://github.com/NoeGodin/UTC-BlackFriday-Simulator",
+      "playground": "/playground/blackfriday/",
+      "video": "/media/blackfriday.mp4",
+      "technologies": ["go"]
+    },
     {
       "name": "Particles JS Clone",
       "description": {
