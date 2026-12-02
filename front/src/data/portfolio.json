@@ -2,7 +2,10 @@
   "owner": {
     "firstName": "Maël",
     "lastName": "Chanon",
-    "role": "ingénieur logiciel",
+    "role": {
+      "fr": "ingénieur logiciel",
+      "en": "a software engineer"
+    },
     "photo": "/media/profile.jpeg",
     "linkedin": "https://www.linkedin.com/in/chanon-mael/",
     "github": "https://github.com/MaelChanon"
@@ -36,21 +39,30 @@
   "projects": [
     {
       "name": "Particles JS Clone",
-      "description": "Je me suis amusé à essayer de reproduire l'effet de particules JS. Ce n'était pas un long projet mais je me suis amusé.",
+      "description": {
+        "fr": "Je me suis amusé à essayer de reproduire l'effet de particules JS. Ce n'était pas un long projet mais je me suis amusé.",
+        "en": "I had fun trying to recreate the particles.js effect. It wasn't a long project, but I enjoyed it."
+      },
       "github": "https://github.com/MaelChanon/particle-js-clone",
       "video": "/media/particles-js-clone.mp4",
       "technologies": ["html", "js"]
     },
     {
       "name": "Semi de Paris",
-      "description": "Après avoir participé au semi-marathon de Paris, j'ai remarqué que l'API des résultats était publique. J'ai donc créé un script pour récupérer les données et les analyser.",
+      "description": {
+        "fr": "Après avoir participé au semi-marathon de Paris, j'ai remarqué que l'API des résultats était publique. J'ai donc créé un script pour récupérer les données et les analyser.",
+        "en": "After running the Paris half marathon, I noticed that the results API was public. So I wrote a script to fetch the data and analyse it."
+      },
       "github": "https://github.com/MaelChanon/semi-de-paris-2024-analyse-python",
       "video": "/media/semi-de-paris.mp4",
       "technologies": ["python"]
     },
     {
       "name": "Birdmap",
-      "description": "Pour l'école, nous devions concevoir un outil web utilisant une carte Leaflet. Nous avons créé une application pour suivre des études zoologiques grâce à l'API de Movebank.",
+      "description": {
+        "fr": "Pour l'école, nous devions concevoir un outil web utilisant une carte Leaflet. Nous avons créé une application pour suivre des études zoologiques grâce à l'API de Movebank.",
+        "en": "For school, we had to build a web tool around a Leaflet map. We made an app to follow zoological studies using the Movebank API."
+      },
       "github": "https://github.com/printAlexis/Birdmap",
       "video": "/media/birdmap.mp4",
       "technologies": ["php"]
@@ -59,19 +71,31 @@
   "experiences": [
     {
       "company": "Coddity",
-      "title": "Coddity, apprenti développeur fullstack",
+      "title": {
+        "fr": "Coddity, apprenti développeur fullstack",
+        "en": "Coddity, fullstack developer apprentice"
+      },
       "logo": "/media/coddity.png",
       "start": "2024-09-01",
       "end": "2027-08-31",
-      "description": "Alternance dans le cadre de mon cycle ingénieur apprenti à l'UTC. Infogérance d'un site intranet de gestion administrative de formations, avec Next et GraphQL."
+      "description": {
+        "fr": "Alternance dans le cadre de mon cycle ingénieur apprenti à l'UTC. Infogérance d'un site intranet de gestion administrative de formations, avec Next et GraphQL.",
+        "en": "Work-study placement during my apprenticeship engineering degree at UTC. Maintaining an intranet site for the administrative management of training courses, with Next and GraphQL."
+      }
     },
     {
       "company": "Capgemini",
-      "title": "Capgemini, apprenti ingénieur logiciel",
+      "title": {
+        "fr": "Capgemini, apprenti ingénieur logiciel",
+        "en": "Capgemini, software engineer apprentice"
+      },
       "logo": "/media/capgemini.png",
       "start": "2022-09-01",
       "end": "2024-08-31",
-      "description": "Alternance dans le cadre de mon bachelor en informatique. Infogérance d'un ensemble de sites publics avec Nuxt et Api.JS."
+      "description": {
+        "fr": "Alternance dans le cadre de mon bachelor en informatique. Infogérance d'un ensemble de sites publics avec Nuxt et Api.JS.",
+        "en": "Work-study placement during my bachelor's degree in computer science. Maintaining a set of public websites with Nuxt and Api.JS."
+      }
     }
   ]
 }

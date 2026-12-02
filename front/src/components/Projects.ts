@@ -3,6 +3,7 @@ import { Html } from '@effect/ui/html';
 import { Effect, Schema } from 'effect';
 import { css, cva } from '../../styled-system/css';
 import { Project, type Technology } from '../data/Portfolio.ts';
+import { Lang, messages } from '../i18n.ts';
 import { GithubIcon } from './icons.ts';
 
 /** Ends once the element has scrolled into view. */
@@ -39,7 +40,7 @@ export const ProjectsMessage = UiSchema.TaggedEnum({
 
 const ProjectsDef = Html.component({
   name: 'Projects',
-  props: Schema.Struct({ projects: Schema.Array(Project) }),
+  props: Schema.Struct({ projects: Schema.Array(Project), lang: Lang }),
   // The indexes of the projects that have scrolled into view, so their slide-in has played.
   model: Schema.Struct({ revealed: Schema.Array(Schema.Int) }),
   message: ProjectsMessage,
@@ -187,6 +188,7 @@ const TechnologyIcon = ProjectsDef.fragment((h, tech: Technology) =>
 
 const ProjectCard = ProjectsDef.fragment(
   (h, project: Project, index: number, revealed: boolean) => {
+    const t = messages[h.props.lang];
     const fromLeft = index % 2 === 0;
     return h.article
       .key(String(index))
@@ -221,7 +223,7 @@ const ProjectCard = ProjectsDef.fragment(
                   .attrs({
                     ...externalLink,
                     href: project.github,
-                    'aria-label': `Code source de ${project.name} sur GitHub`,
+                    'aria-label': t.sourceCode(project.name),
                   })
                   .children(GithubIcon(h))
               )
@@ -235,7 +237,7 @@ const ProjectCard = ProjectsDef.fragment(
               .onMount(PlayMuted())
               .children(
                 h.source.attrs({ src: project.video, type: 'video/mp4' }),
-                'Votre navigateur ne lit pas les vidéos.'
+                t.noVideo
               )
           )
       );
@@ -252,7 +254,7 @@ export const Projects = ProjectsDef.make({
   view: (h, model) =>
     h.section
       .class(projects)
-      .attr('aria-label', 'Projets')
+      .attr('aria-label', messages[h.props.lang].projects)
       .children(
         h.props.projects.map((project, index) => ProjectCard(h, project, index, model.revealed.includes(index)))
       ),

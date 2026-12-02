@@ -1,10 +1,14 @@
 import { css } from '../styled-system/css';
+import { type Lang, messages } from './i18n.ts';
 import { raised } from './styles/raised.ts';
 
 type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
 const root = document.documentElement;
+
+let toggle: HTMLButtonElement | undefined;
+let lang: Lang = 'fr';
 
 const toggleButton = css(raised, {
   position: 'fixed',
@@ -54,9 +58,15 @@ const storedTheme = (): Theme => {
   }
 };
 
-const applyTheme = (theme: Theme, toggle: HTMLButtonElement) => {
+const applyTheme = (theme: Theme) => {
   root.dataset.theme = theme;
-  toggle.setAttribute('aria-label', theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair');
+  const t = messages[lang];
+  toggle?.setAttribute('aria-label', theme === 'light' ? t.toDark : t.toLight);
+};
+
+export const setThemeToggleLanguage = (next: Lang) => {
+  lang = next;
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 };
 
 /**
@@ -64,12 +74,13 @@ const applyTheme = (theme: Theme, toggle: HTMLButtonElement) => {
  * inline script in index.html (to avoid a flash); the site is light unless the
  * visitor picked dark, and that choice is remembered.
  */
-export const initThemeToggle = () => {
-  const toggle = document.createElement('button');
+export const initThemeToggle = (initialLang: Lang) => {
+  lang = initialLang;
+  toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = toggleButton;
   toggle.innerHTML = toggleIcons;
-  applyTheme(storedTheme(), toggle);
+  applyTheme(storedTheme());
 
   toggle.addEventListener('click', () => {
     const next: Theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -78,7 +89,7 @@ export const initThemeToggle = () => {
     } catch {
       // The choice just won't survive a reload.
     }
-    applyTheme(next, toggle);
+    applyTheme(next);
   });
 
   document.body.prepend(toggle);

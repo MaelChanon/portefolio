@@ -1,5 +1,6 @@
 import type { Html } from '@effect/ui/html';
 import type { Owner } from '../data/Portfolio.ts';
+import type { Messages } from '../i18n.ts';
 import { css } from '../../styled-system/css';
 import { raised } from '../styles/raised.ts';
 import { GithubIcon, LinkedInIcon } from './icons.ts';
@@ -81,16 +82,16 @@ const profile = css({
 });
 
 /** The hero: greeting, contact links and profile photo. */
-export const Presentation = <M>(h: Html.H<M>, owner: Owner) => {
+export const Presentation = <M>(h: Html.H<M>, owner: Owner, t: Messages) => {
   const fullName = `${owner.firstName} ${owner.lastName}`;
   return h.header.class(presentation).children(
     h.div.children(
       h.div
         .class(greeting)
         .children(
-          h.p('Bonjour 👋,'),
-          h.p.children("Je m'appelle ", h.span.class(highlight).children(h.span.class(noWrap).children(fullName))),
-          h.p(`Je suis ${owner.role}`)
+          h.p(t.greeting),
+          h.p.children(t.myNameIs, h.span.class(highlight).children(h.span.class(noWrap).children(fullName))),
+          h.p(t.iAm(owner.role))
         ),
       h.div
         .class(contact)
