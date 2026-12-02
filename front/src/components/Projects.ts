@@ -146,7 +146,13 @@ const technology = css({
   justifyContent: 'center',
 });
 
-const technologyLogo = css({ width: '55%', height: '55%', objectFit: 'cover', zIndex: '1' });
+const technologyLogo = css({
+  width: '55%',
+  height: '55%',
+  objectFit: 'cover',
+  zIndex: '1',
+  transform: 'scale(var(--logo-scale, 1))',
+});
 
 const technologyHex = css({
   position: 'absolute',
@@ -179,7 +185,7 @@ const TechnologyIcon = ProjectsDef.fragment((h, tech: Technology) =>
     .key(tech.name)
     .class(technology, 'group')
     .attrs({ ...externalLink, href: tech.link, title: tech.name })
-    .style({ '--technology-color': tech.color })
+    .style({ '--technology-color': tech.color, '--logo-scale': String(tech.logoScale ?? 1) })
     .children(
       h.span.class(technologyHex).children(h.span.class(technologyHexInner)),
       h.img.class(technologyLogo).attrs({ src: tech.logo, alt: tech.name, width: '75', height: '75', loading: 'lazy' })

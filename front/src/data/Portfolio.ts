@@ -28,6 +28,7 @@ export const Technology = Schema.Struct({
   /** Lights up the logo's hexagon on hover. */
   color: Schema.String,
   link: Schema.String,
+  logoScale: Schema.optionalKey(Schema.Number),
 });
 export type Technology = typeof Technology.Type;
 
