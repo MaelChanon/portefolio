@@ -1,6 +1,7 @@
 # The static front, served by nginx.
 #   docker compose up --build
 # Front: http://localhost:3000
+# Playgrounds: http://localhost:3000/playground/<name>/
 # Variables come from `.env` (see `.env.example`).
 
 name: portefolio
@@ -11,5 +12,15 @@ services:
       context: .
       dockerfile: front/Dockerfile
     ports:
-      - "${FRONT_PORT:-3000}:80"
+      - "127.0.0.1:${FRONT_PORT:-3000}:80"
     restart: unless-stopped
+
+  playground-blackfriday:
+    build:
+      context: https://github.com/NoeGodin/UTC-BlackFriday-Simulator.git
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64M }
