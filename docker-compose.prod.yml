@@ -1,0 +1,15 @@
+services:
+  front:
+    image: ghcr.io/maelchanon/portefolio-front:latest
+    ports:
+      - "127.0.0.1:${FRONT_PORT:-3000}:80"
+    restart: unless-stopped
+
+  playground-blackfriday:
+    image: ghcr.io/maelchanon/portefolio-playground-blackfriday:latest
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64M }
