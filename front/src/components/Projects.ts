@@ -106,12 +106,24 @@ const projectDescription = css({ fontSize: '1.1rem' });
 const projectTechnologies = css({ display: 'flex', flexWrap: 'wrap' });
 
 // The GitHub link sits on the outer edge of the card.
-const projectLinksLeft = css({
+const projectLinks = css.raw({
   display: 'flex',
   width: '100%',
-  flexDirection: { base: 'row', mdDown: 'row-reverse' },
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: '1rem',
 });
-const projectLinksRight = css({ display: 'flex', width: '100%', flexDirection: 'row-reverse' });
+const projectLinksLeft = css(projectLinks, { flexDirection: { base: 'row', mdDown: 'row-reverse' } });
+const projectLinksRight = css(projectLinks, { flexDirection: 'row-reverse' });
+
+const tryIt = css({
+  fontSize: '1.1rem',
+  color: 'accent',
+  textDecoration: 'underline',
+  textUnderlineOffset: '4px',
+  whiteSpace: 'nowrap',
+  _hover: { textDecorationThickness: '2px' },
+});
 
 const projectLink = css({
   width: 'fit-content',
@@ -231,7 +243,16 @@ const ProjectCard = ProjectsDef.fragment(
                     href: project.github,
                     'aria-label': t.sourceCode(project.name),
                   })
-                  .children(GithubIcon(h))
+                  .children(GithubIcon(h)),
+                project.playground !== undefined &&
+                  h.a
+                    .class(tryIt)
+                    .attrs({
+                      ...externalLink,
+                      href: project.playground,
+                      'aria-label': t.tryProject(project.name),
+                    })
+                    .children(`${t.tryIt} ↗`)
               )
           ),
         h.div

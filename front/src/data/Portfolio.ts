@@ -36,6 +36,7 @@ const ProjectEntry = Schema.Struct({
   name: Schema.String,
   description: Localized,
   github: Schema.String,
+  playground: Schema.optionalKey(Schema.String),
   video: Schema.String,
   /** Keys of the `technologies` object. */
   technologies: Schema.Array(Schema.String),
